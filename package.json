@@ -1,0 +1,31 @@
+{
+  "name": "winston-error-tracker",
+  "version": "1.0.0",
+  "description": "Winston logging toolkit + self-hosted error tracker: captures Node.js/Express errors, groups them into issues, ships logs to Better Stack Logtail, Sentry or a built-in dashboard, and alerts on Slack/Discord/Telegram.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./express": "./src/express.js",
+    "./collector": "./src/collector/index.js"
+  },
+  "bin": {
+    "logtrack": "bin/logtrack.js"
+  },
+  "scripts": {
+    "start": "node bin/logtrack.js serve",
+    "demo": "node bin/logtrack.js demo",
+    "test": "node --test --test-concurrency=1 --test-timeout=60000 --test-force-exit \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "keywords": ["winston", "logging", "error-tracking", "express", "sentry", "logtail", "better-stack", "observability"],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^14.0.0",
+    "express": "^5.1.0",
+    "winston": "^3.19.0",
+    "winston-transport": "^4.9.0"
+  }
+}

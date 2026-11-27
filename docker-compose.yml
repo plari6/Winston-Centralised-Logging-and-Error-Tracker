@@ -1,0 +1,13 @@
+services:
+  logtrack:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "4600:4600"
+    env_file: .env
+    environment:
+      DB_FILE: /data/logtrack.db
+    volumes:
+      - logtrack-data:/data
+volumes:
+  logtrack-data:
